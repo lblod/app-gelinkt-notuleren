@@ -136,7 +136,7 @@ services:
     volumes:
       - ./data/files/:/share/
   file:
-    image: semtech/mu-file-service:3.5.0
+    image: semtech/mu-file-service:3.5.3
     restart: always
     logging: *default-logging
     labels:
@@ -200,7 +200,7 @@ services:
     labels:
       - "logging=true"
   dashboard-login:
-    image: semtech/mu-login-service:2.9.1
+    image: semtech/mu-login-service:2.9.2
     environment:
       USERS_GRAPH: "http://mu.semte.ch/graphs/users"
       SESSIONS_GRAPH: "http://mu.semte.ch/graphs/sessions"
