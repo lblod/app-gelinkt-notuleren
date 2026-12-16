@@ -1,5 +1,11 @@
 # app-gelinkt-notuleren
 
+## 6.6.3
+
+### Patch Changes
+
+- [`0496e82`](https://github.com/lblod/app-gelinkt-notuleren/commit/0496e8220aee87e7e33ba9611372f7d7f8b75562) Thanks [@abeforgit](https://github.com/abeforgit)! - bump report-generation to 0.8.10
+
 ## 6.6.2
 
 ### Patch Changes
