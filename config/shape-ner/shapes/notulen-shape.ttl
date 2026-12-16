@@ -309,6 +309,7 @@
         lblodBesluit:maturiteitsniveau "Niveau 1" ;
 		sh:description "Een mandataris (van het orgaan dat de zitting houdt) die aanwezig was tijdens (een deel van) de behandeling." ;
 		sh:path <http://data.vlaanderen.be/ns/besluit#heeftAanwezige> ;
+		sh:class <http://data.vlaanderen.be/ns/mandaat#Mandataris> ;
 		sh:minCount 1 ;
 		lblodBesluit:usageNote '26'
 	] ;
@@ -317,6 +318,7 @@
         lblodBesluit:maturiteitsniveau "Niveau 1" ;
 		sh:description "De mandataris die de rol als voorzitter heeft gedurende de behandeling van het agendapunt." ;
 		sh:path <http://data.vlaanderen.be/ns/besluit#heeftVoorzitter> ;
+		sh:class <http://data.vlaanderen.be/ns/mandaat#Mandataris> ;
         sh:minCount 0 ;
 		sh:maxCount 1 ;
 		lblodBesluit:usageNote '27'
@@ -326,6 +328,7 @@
         lblodBesluit:maturiteitsniveau "Niveau 1" ;
 		sh:description "De mandataris die de rol van secretaris heeft gedurende de behandeling van het agendapunt." ;
 		sh:path <http://data.vlaanderen.be/ns/besluit#heeftSecretaris> ;
+		sh:class <http://data.vlaanderen.be/ns/mandaat#Mandataris> ;
         sh:minCount 0 ;
 		sh:maxCount 1 ;
 		lblodBesluit:usageNote '28'
