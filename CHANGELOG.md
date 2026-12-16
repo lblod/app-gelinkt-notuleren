@@ -1,5 +1,11 @@
 # app-gelinkt-notuleren
 
+## 6.6.0
+
+### Minor Changes
+
+- [`af4f8cc`](https://github.com/lblod/app-gelinkt-notuleren/commit/af4f8ccdab61524a06ab61625542d33ff7a4ac5b) Thanks [@abeforgit](https://github.com/abeforgit)! - Bump frontend to [v5.88.0](https://github.com/lblod/frontend-gelinkt-notuleren/releases/tag/v5.88.0)
+
 ## 6.5.0
 
 ### Minor Changes
