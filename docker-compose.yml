@@ -209,7 +209,7 @@ services:
     labels:
       - "logging=true"
   report-generation:
-    image: lblod/loket-report-generation-service:0.8.6-beta-7
+    image: lblod/loket-report-generation-service:0.8.10
     links:
       - database:database
     environment:
