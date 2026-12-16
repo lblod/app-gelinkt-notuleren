@@ -1,5 +1,11 @@
 # app-gelinkt-notuleren
 
+## 6.6.1
+
+### Patch Changes
+
+- [`15d5114`](https://github.com/lblod/app-gelinkt-notuleren/commit/15d5114782411c17525ef4e7730eb3e8a83660d9) Thanks [@abeforgit](https://github.com/abeforgit)! - bump file and login services to bugfix releases
+
 ## 6.6.0
 
 ### Minor Changes
