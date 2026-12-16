@@ -61,6 +61,7 @@
         "node_shapes": [
           "https://data.vlaanderen.be/shacl/besluit-publicatie#PersonShape",
           "https://data.vlaanderen.be/shacl/besluit-publicatie#MandatarisShape",
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#MandaatShape",
           "https://data.vlaanderen.be/shacl/besluit-publicatie#OrganisationShape",
           "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstancePublicServiceShape",
           "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceRuleShape",
@@ -78,7 +79,7 @@
         "prompt_rules": [
           "The document can be any kind of text: a decision, an agenda item, minutes, a letter, a note, etc. Find every occurrence of the structures wherever they appear, regardless of the document's overall structure; do not require or look for a decision or article structure.",
           "The structures are entities mentioned in the text, not document sections: unlike the general span rule, an occurrence is only the words that name the entity (e.g. a person's name or an organisation's name), not the sentence or paragraph that contains it.",
-          "Only return a mandataris when the text identifies the person as holding a mandate or role (e.g. 'raadslid', 'schepen', 'burgemeester'); otherwise return the person alone. A mandataris occurrence is the mention of the person (optionally with their role, e.g. 'raadslid Robin Gouwy'), and its relation refers to the person occurrence of the same person.",
+          "Only return a mandataris when the text identifies the person as holding a mandate or role (e.g. 'raadslid', 'schepen', 'burgemeester'); otherwise return the person alone. A mandataris occurrence is the mention of the person (optionally with their role, e.g. 'raadslid Robin Gouwy'), and its relation refers to the person occurrence of the same person. When the text gives the mandate or role, return it as a mandaat occurrence of its own and give the mandataris's mandaat relation the ref of that occurrence.",
           "The example in the output contract uses keys from another structure: only use the keys listed under STRUCTURES."
         ]
       }
