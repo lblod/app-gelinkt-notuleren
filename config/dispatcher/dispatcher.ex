@@ -315,6 +315,10 @@ defmodule Dispatcher do
     forward conn, path, "http://agendapoint-service/"
   end
 
+  match "/shape-ner-service/*path" do
+    forward conn, path, "http://shape-ner-service/"
+  end
+
 
   #########
   # LPDC

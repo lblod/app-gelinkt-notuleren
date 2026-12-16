@@ -170,6 +170,23 @@ services:
     labels:
       - "logging=true"
     restart: always
+  shape-ner-service:
+    image: local-shape-ner-service
+    logging: *default-logging
+    labels:
+      - "logging=true"
+    restart: always
+    environment:
+      ALLOW_MU_AUTH_SUDO: "true"
+      CONFIG_PATH: /config/config.json
+      CONFIG_PATHS: /config/config.json,/config/shapes/notulen-shape.ttl,/config/examples/notulen-example.html
+      CONFIG_ENV_VARS: MODE,TARGET_GRAPH,JOB_GRAPH,DATA_CONTAINER_GRAPH,HARVEST_COLLECTIONS_GRAPH,REMOTE_OBJECT_GRAPH,FILES_GRAPH,OPARL_TEMP_GRAPH,OSLO_TEMP_GRAPH,PUBLICATION_GRAPH,EXPRESSIONS_GRAPH,WORKS_GRAPH,MANIFESTATIONS_GRAPH,AI_GRAPH
+      SEGMENTATION__LLM__API_KEY: "${SEGMENTATION__LLM__API_KEY:-}"
+      COMPOSE_FILE: /tmp/docker-compose.yml
+      COMPOSE_SERVICE: shape-ner-service
+    volumes:
+      - ./config/shape-ner:/config:ro
+      - ./docker-compose.yml:/tmp/docker-compose.yml:ro
   dashboard:
     image: lblod/frontend-dashboard:1.4.0
     restart: always

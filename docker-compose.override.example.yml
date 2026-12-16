@@ -29,6 +29,11 @@
   #     API_URL: "https://api.ipdc.tni-vlaanderen.be"
   #     API_KEY: "some secret key"
 
+  # Configure the LLM provider for entity extraction
+  # shape-ner-service:
+  #   environment:
+  #     SEGMENTATION__LLM__API_KEY: "some secret key"
+
   # Identifier config to test publications locally. Needs matching network configuration.
   # identifier:
   #   networks:
