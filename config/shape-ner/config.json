@@ -1,0 +1,89 @@
+{
+  "segmentation": {
+    "llm": {
+      "provider": "mistralai",
+      "model_name": "mistral-medium-3.5",
+      "base_url": "https://api.mistral.ai/v1",
+      "temperature": 0.1
+    },
+    "targets": {
+      "uittreksel": {
+        "uri": "http://lblod.data.gift/id/shape-ner/configs/uittreksel",
+        "label": "Uittreksel expressions",
+        "prefixes": "PREFIX eli: <http://data.europa.eu/eli/ontology#>",
+        "target_filter": "?target a eli:Expression .",
+        "text_predicate": "https://data.europarl.europa.eu/def/epvoc#expressionContent",
+        "shape_path": "/config/shapes/notulen-shape.ttl",
+        "node_shapes": [
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#BesluitShape",
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#ArtikelShape"
+        ],
+        "html_example_path": "/config/examples/notulen-example.html",
+        "ontologies": [
+          "https://data.vlaanderen.be/ns/besluit",
+          "http://data.europa.eu/eli/ontology"
+        ],
+        "usage_note_predicate": "http://lblod.data.gift/vocabularies/besluit/usageNote",
+        "numbered_parts": true,
+        "prompt_rules": [
+          "One occurrence holds all of its properties: never split it into several occurrences of the same structure, e.g. at a heading between two of its properties."
+        ]
+      },
+      "uittreksel-zitting": {
+        "uri": "http://lblod.data.gift/id/shape-ner/configs/uittreksel-zitting",
+        "label": "Session of uittreksel expressions",
+        "prefixes": "PREFIX eli: <http://data.europa.eu/eli/ontology#>",
+        "target_filter": "?target a eli:Expression .",
+        "text_predicate": "https://data.europarl.europa.eu/def/epvoc#expressionContent",
+        "shape_path": "/config/shapes/notulen-shape.ttl",
+        "node_shapes": [
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#ZittingShape"
+        ],
+        "html_example_path": "/config/examples/notulen-example.html",
+        "ontologies": [
+          "https://data.vlaanderen.be/ns/besluit",
+          "https://data.vlaanderen.be/ns/mandaat",
+          "http://data.europa.eu/eli/ontology"
+        ],
+        "usage_note_predicate": "http://lblod.data.gift/vocabularies/besluit/usageNote",
+        "placeholders": true,
+        "prompt_rules": [
+          "An uittreksel is an extract of the minutes of one session: it has exactly one occurrence of the session, which starts with the header (the date, who was present and who was excused). The agenda item, the decision and the signatures at the end belong to that session, never to a session of their own. The date of the certified copy (\"Voor eensluidend afschrift op ...\") is a date of the document, not of the session."
+        ]
+      },
+      "entities": {
+        "uri": "http://lblod.data.gift/id/shape-ner/configs/entities",
+        "label": "Entities in any document",
+        "prefixes": "PREFIX owl: <http://www.w3.org/2002/07/owl#>",
+        "target_filter": "?target a owl:Nothing .",
+        "text_predicate": "https://data.europarl.europa.eu/def/epvoc#expressionContent",
+        "shape_path": "/config/shapes/notulen-shape.ttl",
+        "node_shapes": [
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#PersonShape",
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#MandatarisShape",
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#MandaatShape",
+          "https://data.vlaanderen.be/shacl/besluit-publicatie#OrganisationShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstancePublicServiceShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceRuleShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceWebsiteShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceCostShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceRequirementShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceEvidenceShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceFinancialAdvantageShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceContactPointShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceAddressShape",
+          "https://data.vlaanderen.be/doc/implementatiemodel/ipdc-lpdc/ontwerpstandaard/2024-01-11#InstanceLegalResourceShape"
+        ],
+        "ontologies": [],
+        "require_relations": false,
+        "prompt_rules": [
+          "The document can be any kind of text: a decision, an agenda item, minutes, a letter, a note, etc. Find every occurrence of the structures wherever they appear, regardless of the document's overall structure; do not require or look for a decision or article structure.",
+          "The structures are entities mentioned in the text, not document sections: unlike the general span rule, an occurrence is only the words that name the entity (e.g. a person's name or an organisation's name), not the sentence or paragraph that contains it.",
+          "Only return a mandataris when the text identifies the person as holding a mandate or role (e.g. 'raadslid', 'schepen', 'burgemeester'); otherwise return the person alone. When the text gives both a role and a person's name (e.g. 'raadslid Jos Janssens'), return all three occurrences: the mandataris occurrence covers the role and name together, the person occurrence covers only the person's name without the role, and the mandaat occurrence covers only the role. The mandataris's persoon relation refers to the person occurrence and its mandaat relation refers to the mandaat occurrence. When the text gives the mandate or role, return it as a mandaat occurrence of its own and give the mandataris's mandaat relation the ref of that occurrence.",
+          "Some entities are repeated, that includes entities composed of other entities. Always return the repeated entities and their sub-entities as well. For instance if the text mentions 'schepen peeters' twice, a Mandataris entity, Mandaat entity and Person entity should be returned in both locations, not just once.",
+          "The example in the output contract uses keys from another structure: only use the keys listed under STRUCTURES."
+        ]
+      }
+    }
+  }
+}

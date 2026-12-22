@@ -1,0 +1,712 @@
+<!-- Example for the notulen shapes, from https://github.com/lblod/lib-decision-shapes/blob/master/src/examples/notulen.ts
+     Extended locally: the motivation (besluit:motivering) has sub sections with headings, including the voting, to show
+     they belong to it; "Beslist," between the motivation and the content (prov:value) belongs to neither. Both
+     articles are parts (eli:has_part) of the content; only the first has ids, so it is the example of an article.
+     Ids are unique: upstream also gives id 15 (the session's chair) to a classification code, and ids 27 and 28 twice,
+     and has a malformed id=""6 (the session's planned start). -->
+<!DOCTYPE html>
+<html lang="nl" data-ember-extension="1">
+
+<head>
+    <meta charset="utf-8">
+    <title>Notulen van Gemeenteraad Kortenberg, zitting van 8 januari 2024,
+        20:02 | Publicatie Gelinkt Notuleren
+    </title>
+</head>
+
+<body>
+    <div vocab="http://data.vlaanderen.be/ns/besluit#"
+    prefix="lblod: http://data.lblod.info/vocabularies/lblod/ eli: http://data.europa.eu/eli/ontology# prov: http://www.w3.org/ns/prov# mandaat: http://data.vlaanderen.be/ns/mandaat# besluit: http://data.vlaanderen.be/ns/besluit# generiek: http://data.vlaanderen.be/ns/generiek# person: http://www.w3.org/ns/person# persoon: http://data.vlaanderen.be/ns/persoon# dct: http://purl.org/dc/terms/ skos: http://www.w3.org/2004/02/skos/core# org: http://www.w3.org/ns/org# foaf: http://xmlns.com/foaf/0.1/ ext: http://mu.semte.ch/vocabularies/ext/ besluittype: https://data.vlaanderen.be/id/concept/BesluitType/ lblodBesluit: http://lblod.data.gift/vocabularies/besluit/ ">
+    <!-- Zitting -->
+    <div typeof="besluit:Zitting"
+    resource="http://data.lblod.info/id/zittingen/6585961C5FFC6BB4ED446217"
+    id="ember161"
+    class="ember-view">
+    <!-- Link naar Bestuursorgaan en periode informatie -->
+    <h1 class="au-c-heading au-c-heading--2 au-u-margin-bottom">
+        
+        Notulen van
+        
+        <!-- Bestuursorgaan (in bestuursperiode)-->
+        <div property="besluit:isGehoudenDoor"
+        resource="http://data.lblod.info/id/bestuursorganen/fa8ab31cb822a4105f6aa376fb89c7de28021fc05de00ac2730bdfeb5d8c6494"
+        typeof="besluit:Bestuursorgaan">
+            <div property="generiek:isTijdspecialisatieVan"
+            resource="http://data.lblod.info/id/bestuursorganen/2fae219ddea1dca82b2f493edd14187df83e7e2ab559ebd48aad73ae48c6157d"
+            typeof="besluit:Bestuursorgaan" id="57">
+                <span property="org:classification" resource="http://data.vlaanderen.be/id/concept/BestuursorgaanClassificatieCode/5ab0e9b8a3b2ca7c5e000005" id="58"></span>
+                <span property="skos:prefLabel" id="59">Gemeenteraad Kortenberg</span>
+                <div property="besluit:bestuurt" resource="http://data.lblod.info/id/bestuurseenheden/e580b3ee33ff28d93f803e7f70cdb1d99bf6ae9d56b0f630fd7b6837adf8cd4c" typeof="besluit:Bestuurseenheid" id="60">
+                    <span property="org:classification" resource="http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/5ab0e9b8a3b2ca7c5e000001"></span>
+                    <span property="skos:prefLabel" content="Kortenberg" id="61"></span>
+                    <div property="besluit:werkingsgebied" resource="http://data.lblod.info/id/werkingsgebieden/0d89527de8beb0b0799fb935e1f2a7c42ef4df4d9c064b709a1ddfca823b3d97" typeof="prov:Location" id="62">
+                        <span property="rdfs:label" content="Kortenberg" id="63"></span>
+                        <span property="http://mu.semte.ch/vocabularies/ext/werkingsgebiedNiveau" content="Gemeente" id="64"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+, zitting van
+
+<span property="besluit:geplandeStart" datatype="xsd:dateTime"
+content="2024-01-08T19:00:31.586Z">
+
+8 januari 2024, 20:00
+
+</span>
+</h1>
+
+<p>
+    Locatie:
+    <span property="prov:atLocation" datatype="xsd:string" id="12">
+        Administratief Centrum, Kortenberg
+    </span>
+</p>
+
+<!-- Publicatiedatum toevoegen aan URI van document (about) -->
+<p class="au-c-heading au-c-heading--5">
+    Datum publicatie:
+    <span typeof="sign:PublishedResource"
+    resource="http://data.lblod.info/published-resources/e0964650-b132-11ee-970d-6dfdd00ac71b"
+    id="ember164" class="ember-view"
+    about="http://data.lblod.info/id/lblod/notulen/02d9ca20-b133-11ee-ae1d-77c537c8924c">
+    
+    <span property="eli:date_publication" datatype="xsd:date"
+    content="2024-01-12" id="2">
+    
+    12 januari 2024
+    
+</span>
+</span>
+</p>
+<div class="au-u-margin-top">
+    <!-- Zitting heeft dit document als notulen -->
+    <div property="besluit:heeftNotulen"
+    typeof="foaf:Document https://data.vlaanderen.be/id/concept/BesluitDocumentType/8e791b27-7600-4577-b24e-c7c29e0eb773"
+    resource="http://data.lblod.info/id/lblod/notulen/02d9ca20-b133-11ee-ae1d-77c537c8924c"
+    id="1" class="ember-view">
+    <span property="besluit:heeftBesluitenlijst" resource="http://data.lblod.info/id/lblod/besluitenlijsten/fb4ceae0-b131-11ee-ae1d-77c537c8924c"
+            typeof="foaf:Document https://data.vlaanderen.be/id/concept/BesluitDocumentType/3fa67785-ffdc-4b30-8880-2b99d97b4dee" id="10"></span>
+    <span property="besluit:heeftAgenda" resource="http://data.lblod.info/id/lblod/agendalijsten/fb4ceae0-b131-11ee-ae1d-77c537c8924c"
+    typeof="foaf:Document https://data.vlaanderen.be/doc/concept/BesluitDocumentType/13fefad6-a9d6-4025-83b5-e4cbee3a8965" id="8"></span>
+    <span property="besluit:heeftUittreksel" resource="http://data.lblod.info/id/lblod/uittreksels/02d9ca20-b133-11ee-ae1d-77c537c8924c"
+    typeof="foaf:Document https://data.vlaanderen.be/id/concept/BesluitDocumentType/9d5bfaca-bbf2-49dd-a830-769f91a6377b" id="9"></span>
+    <div property="prov:value">
+        <div class="au-c-template au-c-template--treatment behandeling"
+        prefix="eli: http://data.europa.eu/eli/ontology# prov: http://www.w3.org/ns/prov# mandaat: http://data.vlaanderen.be/ns/mandaat# besluit: http://data.vlaanderen.be/ns/besluit# ext: http://mu.semte.ch/vocabularies/ext/ person: http://www.w3.org/ns/person# persoon: http://data.vlaanderen.be/ns/persoon# dateplugin: http://say.data.gift/manipulators/insertion/ besluittype: https://data.vlaanderen.be/id/concept/BesluitType/ dct: http://purl.org/dc/terms/ mobiliteit: https://data.vlaanderen.be/ns/mobiliteit# lblodmow: http://data.lblod.info/vocabularies/mobiliteit/">
+        <div
+        about="http://data.lblod.info/id/zittingen/6585961C5FFC6BB4ED446217"
+        typeof="besluit:Zitting"> <span
+        property="http://data.vlaanderen.be/ns/besluit#isGehoudenDoor"
+        resource="http://data.lblod.info/id/bestuursorganen/fa8ab31cb822a4105f6aa376fb89c7de28021fc05de00ac2730bdfeb5d8c6494" id="11"></span>
+        <span
+        property="http://data.vlaanderen.be/ns/besluit#geplandeStart"
+        content="2024-01-08T19:00:31.586Z"
+        datatype="http://www.w3.org/2001/XMLSchema#dateTime" id="6"></span>
+        <span
+        property="http://www.w3.org/ns/prov#startedAtTime"
+        content="2024-01-08T19:02:31.586Z"
+        datatype="http://www.w3.org/2001/XMLSchema#dateTime"
+        class="is-required" id="4"></span> <span
+        property="http://www.w3.org/ns/prov#endedAtTime"
+        content="2024-01-08T20:35:23.748Z"
+        datatype="http://www.w3.org/2001/XMLSchema#dateTime" id="5"></span>
+        <!-- Zitting behandelt agendapunt -->
+        <span
+        property="http://data.vlaanderen.be/ns/besluit#behandelt"
+        resource="http://data.lblod.info/id/agendapunten/659537278AAC56EB1455CBD9" typeof="besluit:Agendapunt" id="3"></span>
+        
+        <!-- Zitting heeft aanwezigen bij start, voorzitter en secretaris -->
+        <h2>Aanwezigen bij zitting</h2>
+        <div class="c-template-content c-template-content--present"
+        property="ext:aanwezigenTable">
+        <p> <strong>Aanwezige leden</strong> </p>
+        <ul class="au-c-template-list-inline">
+            <li class="au-c-template-list-inline__item"
+            typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+            resource="http://data.lblod.info/id/mandatarissen/548c1b6d-21ef-4eab-b039-e6634a1950da"
+            property="besluit:heeftAanwezigeBijStart" id="13"> <span
+            resource="http://data.lblod.info/id/personen/f809a3b05e7034a59fcf0cf43516b00db1a5b44cc9a84c6f409c9ef93fc60e7f"
+            property="mandaat:isBestuurlijkeAliasVan"
+            typeof="person:Person"> <span
+            property="persoon:gebruikteVoornaam"
+            content="René">René </span> <span
+            property="foaf:familyName" content="De"
+            becker>De Becker </span> </span> (<span
+            property="org:holds" typeof="mandaat:Mandaat"
+            resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+            property="org:role" typeof="skos:Concept"
+            resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+            property="skos:prefLabel"
+            content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+        </li>
+        <li class="au-c-template-list-inline__item"
+        typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+        resource="http://data.lblod.info/id/mandatarissen/6048766A9006E90008000405"
+        property="besluit:heeftAanwezigeBijStart"> <span
+        resource="http://data.lblod.info/id/personen/ad3cc64630b4f9db252837a9f422b5fe25f3acbc2619208bf0003f076829d873"
+        property="mandaat:isBestuurlijkeAliasVan"
+        typeof="person:Person"> <span
+        property="persoon:gebruikteVoornaam"
+        content="Walter">Walter</span> <span
+        property="foaf:familyName" content="De"
+        brouwer>De Brouwer </span> </span> (<span
+        property="org:holds" typeof="mandaat:Mandaat"
+        resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+        property="org:role" typeof="skos:Concept"
+        resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+        property="skos:prefLabel"
+        content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+    </li>
+    <li class="au-c-template-list-inline__item"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/61AF74659790B8000800029F"
+    property="besluit:heeftAanwezigeBijStart"> <span
+    resource="http://data.lblod.info/id/personen/3ab8e3b5-7218-4872-b438-92e4b07bea5e"
+    property="mandaat:isBestuurlijkeAliasVan"
+    typeof="person:Person"> <span
+    property="persoon:gebruikteVoornaam"
+    content="Carla">Carla </span> <span
+    property="foaf:familyName"
+    content="Demaertelaere">Demaertelaere
+</span> </span> (<span property="org:holds"
+typeof="mandaat:Mandaat"
+resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+property="org:role" typeof="skos:Concept"
+resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+property="skos:prefLabel"
+content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+</li>
+</ul>
+</div>
+<div class="au-c-template-list-container">
+    <p> <strong>Afwezige leden</strong> </p>
+    <ul class="au-c-template-list-inline">
+        <li class="au-c-template-list-inline__item"
+        typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+        resource="http://data.lblod.info/id/mandatarissen/541ca8f4-9ddf-495e-86d1-26f2a468c3d2"
+        property="ext:heeftAfwezigeBijStart" id="14"> <span
+        resource="http://data.lblod.info/id/personen/d96be053f57e9ad1e8846c10914e9032cecf531acbf0191d451ec86ad46a6b18"
+        property="mandaat:isBestuurlijkeAliasVan"
+        typeof="person:Person"> <span
+        property="persoon:gebruikteVoornaam"
+        content="Melody">Melody</span> <span
+        property="foaf:familyName"
+        content="Debaetselier">Debaetselier </span>
+    </span> (<span property="org:holds"
+    typeof="mandaat:Mandaat"
+    resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+    property="org:role" typeof="skos:Concept"
+    resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+    property="skos:prefLabel"
+    content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+</li>
+</ul>
+</div>
+</div>
+<p>
+    <strong>Voorzitter:</strong>
+    <span property="besluit:heeftVoorzitter"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/90526e3f-60cb-4a68-b7c3-f3452e986678" id="15">
+    <span property="mandaat:isBestuurlijkeAliasVan"
+    resource="http://data.lblod.info/id/personen/7e0f5343fd2762ec57e871a0f47315f8cb6f98a1a69ef11bdbaf256a54ef7d46">
+    <span property="persoon:gebruikteVoornaam">Ann</span>
+    <span property="foaf:familyName">Van de Casteele</span>
+</span>
+</span>
+</p>
+<p>
+    <strong>Secretaris:</strong>
+    <span property="besluit:heeftSecretaris"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/functionarissen/5D4945AEA3ACB60008000397" id="16">
+    <span
+    resource="http://data.lblod.info/id/personen/5D494598A3ACB60008000394"
+    property="mandaat:isBestuurlijkeAliasVan">
+    <span property="persoon:gebruikteVoornaam">Leen</span>
+    <span property="foaf:familyName">Ceuppens</span>
+</span>
+</span>
+</p>
+
+<div class="au-c-template au-c-template--treatment"
+typeof="besluit:BehandelingVanAgendapunt"
+resource="http://data.lblod.info/id/behandelingen-van-agendapunten/659537278AAC56EB1455CBD8">
+<p content="true" datatype="xsd:boolean"
+property="besluit:openbaar" id="29"> <span
+class="au-c-template-public">Openbare behandeling van
+agendapunt</span> </p>
+<span property="besluit:gebeurtNa"
+resource="http://data.lblod.info/id/behandelingen-van-agendapunten/659537278AAC56EB1455CBD7" id="23"></span>
+<h2
+resource="http://data.lblod.info/id/agendapunten/659537278AAC56EB1455CBD9"
+property="dc:subject" id="22"> <span property="dc:title" id="20">8/2.
+    Aanvullende belasting op de personenbelasting voor 2024
+    -2025</span> (<span property="besluit:Agendapunt.type"
+    resource="http://lblod.data.gift/concepts/b122db75-fd93-4f03-b57a-2a9269289782"
+    typeof="skos:Concept" id="21">aanvullend</span>)
+    <span property="dct:description"
+    content="De gemeenteraad keurde de aanvullende belasting op de personenbelasting voor 2024 en 2025 met 7,9% goed. De grondslag blijft ongewijzigd." id="18"></span>
+    <span property="besluit:heeftOntwerpbesluit" resource="https://publicatie.gelinkt-notuleren.vlaanderen.be/Kortenberg/Gemeente/zittingen/04cc45b0-a58a-11ee-ae1d-77c537c8924c/uittreksels/030b6170-b133-11ee-ae1d-77c537c8924c" id="66"></span>
+    <span property="dct:references" resource="http://data.lblod.info/id/agendapunten/659537278AAC56EB1455CBD8" id="67"></span>
+    <span property="besluit:aangebrachtNa" resource="http://data.lblod.info/id/agendapunten/659537278AAC56EB1455CBD8" id="17"></span>
+    <span property="besluit:geplandOpenbaar" datatype="xsd:boolean" content="true" id="19"></span>
+</h2>
+<h3>Aanwezigen bij behandeling van agendapunt</h3>
+<div class="c-template-content c-template-content--present"
+property="ext:aanwezigenTable">
+<div class="au-c-template-list-container">
+    <p> <strong>Aanwezige leden</strong> </p>
+    <ul class="au-c-template-list-inline">
+        <li class="au-c-template-list-inline__item"
+        typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+        resource="http://data.lblod.info/id/mandatarissen/548c1b6d-21ef-4eab-b039-e6634a1950da"
+        property="besluit:heeftAanwezige" id="26"> <span
+        resource="http://data.lblod.info/id/personen/f809a3b05e7034a59fcf0cf43516b00db1a5b44cc9a84c6f409c9ef93fc60e7f"
+        property="mandaat:isBestuurlijkeAliasVan"
+        typeof="person:Person"> <span
+        property="persoon:gebruikteVoornaam"
+        content="René">René </span> <span
+        property="foaf:familyName" content="De"
+        becker>De Becker </span> </span> (<span
+        property="org:holds" typeof="mandaat:Mandaat"
+        resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+        property="org:role" typeof="skos:Concept"
+        resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+        property="skos:prefLabel"
+        content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+    </li>
+    <li class="au-c-template-list-inline__item"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/6048766A9006E90008000405"
+    property="besluit:heeftAanwezige"> <span
+    resource="http://data.lblod.info/id/personen/ad3cc64630b4f9db252837a9f422b5fe25f3acbc2619208bf0003f076829d873"
+    property="mandaat:isBestuurlijkeAliasVan"
+    typeof="person:Person"> <span
+    property="persoon:gebruikteVoornaam"
+    content="Walter">Walter</span> <span
+    property="foaf:familyName" content="De"
+    brouwer>De Brouwer </span> </span> (<span
+    property="org:holds" typeof="mandaat:Mandaat"
+    resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+    property="org:role" typeof="skos:Concept"
+    resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+    property="skos:prefLabel"
+    content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+</li>
+<li class="au-c-template-list-inline__item"
+typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+resource="http://data.lblod.info/id/mandatarissen/61AF74659790B8000800029F"
+property="besluit:heeftAanwezige"> <span
+resource="http://data.lblod.info/id/personen/3ab8e3b5-7218-4872-b438-92e4b07bea5e"
+property="mandaat:isBestuurlijkeAliasVan"
+typeof="person:Person"> <span
+property="persoon:gebruikteVoornaam"
+content="Carla">Carla </span> <span
+property="foaf:familyName"
+content="Demaertelaere">Demaertelaere
+</span> </span> (<span property="org:holds"
+typeof="mandaat:Mandaat"
+resource="http://data.lblod.info/id/mandaten/60fe554f46ac622d970080a0cab0d5a3f7a8c7d9304068b4f417a9d579a6c4ac"><span
+property="org:role" typeof="skos:Concept"
+resource="http://data.vlaanderen.be/id/concept/BestuursfunctieCode/5ab0e9b8a3b2ca7c5e000011"><span
+property="skos:prefLabel"
+content="Gemeenteraadslid">Gemeenteraadslid</span></span></span>)
+</li>
+</ul>
+</div>
+</div>
+<p>
+    <strong>Voorzitter:</strong>
+    <span property="besluit:heeftVoorzitter"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/90526e3f-60cb-4a68-b7c3-f3452e986678" id="27">
+    <span property="mandaat:isBestuurlijkeAliasVan"
+    resource="http://data.lblod.info/id/personen/7e0f5343fd2762ec57e871a0f47315f8cb6f98a1a69ef11bdbaf256a54ef7d46">
+    <span property="persoon:gebruikteVoornaam">Ann</span>
+    <span property="foaf:familyName">Van de Casteele</span>
+</span>
+</span>
+</p>
+<p>
+    <strong>Secretaris:</strong>
+    <span property="besluit:heeftSecretaris"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/functionarissen/5D4945AEA3ACB60008000397" id="28">
+    <span
+    resource="http://data.lblod.info/id/personen/5D494598A3ACB60008000394"
+    property="mandaat:isBestuurlijkeAliasVan">
+    <span property="persoon:gebruikteVoornaam">Leen</span>
+    <span property="foaf:familyName">Ceuppens</span>
+</span>
+</span>
+</p>
+<h3>Stemmingen bij agendapunt</h3>
+<div class="c-template-content c-template-content--voting"
+property="ext:stemmingTable">
+<div
+typeof="http://data.vlaanderen.be/ns/besluit#Stemming"
+resource="http://data.lblod.info/id/stemmingen/65A10DFB3FDCA37A9CE54C06"
+property="besluit:heeftStemming" id="25">
+<p datatype="xsd:boolean" content="false"
+property="besluit:geheim" id="50"> De leden van de raad
+stemmen
+openbaar </p>
+<p lang="nl-BE" property="besluit:onderwerp" id="52">De
+    gemeenteraad
+    keurde de aanvullende belasting op de
+    personenbelasting
+    voor 2024 en 2025 met 7,9% goed. De grondslag blijft
+    ongewijzigd.</p>
+    <div class="au-c-template-list-container">
+        <p> <strong>Aanwezigen tijdens de stemming</strong>
+        </p>
+        <ul class="au-c-template-list-inline">
+            <li class="au-c-template-list-inline__item"
+            typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+            resource="http://data.lblod.info/id/mandatarissen/548c1b6d-21ef-4eab-b039-e6634a1950da"
+            property="besluit:heeftAanwezige" id="43"> <span
+            resource="http://data.lblod.info/id/personen/f809a3b05e7034a59fcf0cf43516b00db1a5b44cc9a84c6f409c9ef93fc60e7f"
+            property="mandaat:isBestuurlijkeAliasVan"
+            typeof="person:Person"> <span
+            property="persoon:gebruikteVoornaam"
+            content="René">René </span> <span
+            property="foaf:familyName" content="De"
+            becker>De Becker </span> </span>
+        </li>
+        <li class="au-c-template-list-inline__item"
+        typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+        resource="http://data.lblod.info/id/mandatarissen/6048766A9006E90008000405"
+        property="besluit:heeftAanwezige"> <span
+        resource="http://data.lblod.info/id/personen/ad3cc64630b4f9db252837a9f422b5fe25f3acbc2619208bf0003f076829d873"
+        property="mandaat:isBestuurlijkeAliasVan"
+        typeof="person:Person"> <span
+        property="persoon:gebruikteVoornaam"
+        content="Walter">Walter</span> <span
+        property="foaf:familyName" content="De"
+        brouwer>De Brouwer </span> </span>
+    </li>
+    <li class="au-c-template-list-inline__item"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/61AF74659790B8000800029F"
+    property="besluit:heeftAanwezige"> <span
+    resource="http://data.lblod.info/id/personen/3ab8e3b5-7218-4872-b438-92e4b07bea5e"
+    property="mandaat:isBestuurlijkeAliasVan"
+    typeof="person:Person"> <span
+    property="persoon:gebruikteVoornaam"
+    content="Carla">Carla </span> <span
+    property="foaf:familyName"
+    content="Demaertelaere">Demaertelaere
+</span> </span>
+</li>
+</ul>
+<div class="au-c-template-list-container">
+    <p> <strong>Effectieve stemmers</strong> </p>
+    <ul class="au-c-template-list-inline">
+        <li class="au-c-template-list-inline__item"
+        typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+        resource="http://data.lblod.info/id/mandatarissen/548c1b6d-21ef-4eab-b039-e6634a1950da"
+        property="besluit:heeftStemmer" id="44"> <span
+        resource="http://data.lblod.info/id/personen/f809a3b05e7034a59fcf0cf43516b00db1a5b44cc9a84c6f409c9ef93fc60e7f"
+        property="mandaat:isBestuurlijkeAliasVan"
+        typeof="person:Person"> <span
+        property="persoon:gebruikteVoornaam"
+        content="René">René </span> <span
+        property="foaf:familyName" content="De"
+        becker>De Becker </span> </span>
+    </li>
+    <li class="au-c-template-list-inline__item"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/6048766A9006E90008000405"
+    property="besluit:heeftStemmer"> <span
+    resource="http://data.lblod.info/id/personen/ad3cc64630b4f9db252837a9f422b5fe25f3acbc2619208bf0003f076829d873"
+    property="mandaat:isBestuurlijkeAliasVan"
+    typeof="person:Person"> <span
+    property="persoon:gebruikteVoornaam"
+    content="Walter">Walter</span> <span
+    property="foaf:familyName" content="De"
+    brouwer>De Brouwer </span> </span>
+</li>
+<li class="au-c-template-list-inline__item"
+typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+resource="http://data.lblod.info/id/mandatarissen/61AF74659790B8000800029F"
+property="besluit:heeftStemmer"> <span
+resource="http://data.lblod.info/id/personen/3ab8e3b5-7218-4872-b438-92e4b07bea5e"
+property="mandaat:isBestuurlijkeAliasVan"
+typeof="person:Person"> <span
+property="persoon:gebruikteVoornaam"
+content="Carla">Carla </span> <span
+property="foaf:familyName"
+content="Demaertelaere">Demaertelaere
+</span> </span>
+</li>
+</ul>
+
+<p> Totaal aantal voorstanders: <span
+    datatype="xsd:integer"
+    property="besluit:aantalVoorstanders"
+    content="1" id="49">1</span> </p>
+    <p> Totaal aantal tegenstanders: <span
+        datatype="xsd:integer"
+        property="besluit:aantalTegenstanders"
+        content="1" id="48">1</span> </p>
+        <p> Totaal aantal onthoudingen, blanco of ongeldig:
+            <span datatype="xsd:integer"
+            property="besluit:aantalOnthouders" content="1" id="47">1</span>
+        </p>
+        
+        <div class="au-c-template-list-container">
+            <p> <strong>Voorstanders tijdens de stemming</strong>
+            </p>
+            <ul class="au-c-template-list-inline">
+                <li class="au-c-template-list-inline__item"
+                typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+                resource="http://data.lblod.info/id/mandatarissen/548c1b6d-21ef-4eab-b039-e6634a1950da"
+                property="besluit:heeftVoorstander" id="46"> <span
+                resource="http://data.lblod.info/id/personen/f809a3b05e7034a59fcf0cf43516b00db1a5b44cc9a84c6f409c9ef93fc60e7f"
+                property="mandaat:isBestuurlijkeAliasVan"
+                typeof="person:Person"> <span
+                property="persoon:gebruikteVoornaam"
+                content="René">René </span> <span
+                property="foaf:familyName" content="De"
+                becker>De Becker </span> </span>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="au-c-template-list-container">
+        <p> <strong>Tegenstanders tijdens de stemming</strong>
+        </p>
+        <ul class="au-c-template-list-inline">
+            <li class="au-c-template-list-inline__item"
+            typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+            resource="http://data.lblod.info/id/mandatarissen/6048766A9006E90008000405"
+            property="besluit:heeftTegenstander" id="45"> <span
+            resource="http://data.lblod.info/id/personen/ad3cc64630b4f9db252837a9f422b5fe25f3acbc2619208bf0003f076829d873"
+            property="mandaat:isBestuurlijkeAliasVan"
+            typeof="person:Person"> <span
+            property="persoon:gebruikteVoornaam"
+            content="Walter">Walter</span> <span
+            property="foaf:familyName" content="De"
+            brouwer>De Brouwer </span> </span>
+        </li>
+    </ul>
+</div>
+
+<div class="au-c-template-list-container">
+    <p> <strong>Onthouders tijdens de stemming</strong>
+    </p>
+    <ul class="au-c-template-list-inline">
+        <li class="au-c-template-list-inline__item"
+        typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+        resource="http://data.lblod.info/id/mandatarissen/61AF74659790B8000800029F"
+        property="besluit:heeftOnthouder" id="42"> <span
+        resource="http://data.lblod.info/id/personen/3ab8e3b5-7218-4872-b438-92e4b07bea5e"
+        property="mandaat:isBestuurlijkeAliasVan"
+        typeof="person:Person"> <span
+        property="persoon:gebruikteVoornaam"
+        content="Carla">Carla </span> <span
+        property="foaf:familyName"
+        content="Demaertelaere">Demaertelaere
+    </span> </span>
+</li>
+</ul>
+</div>
+
+<p>
+    <strong>Voorzitter:</strong>
+    <span property="besluit:heeftVoorzitter"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/mandatarissen/90526e3f-60cb-4a68-b7c3-f3452e986678">
+    <span property="mandaat:isBestuurlijkeAliasVan"
+    resource="http://data.lblod.info/id/personen/7e0f5343fd2762ec57e871a0f47315f8cb6f98a1a69ef11bdbaf256a54ef7d46">
+    <span property="persoon:gebruikteVoornaam">Ann</span>
+    <span property="foaf:familyName">Van de
+        Casteele</span>
+    </span>
+</span>
+</p>
+<p>
+    <strong>Secretaris:</strong>
+    <span property="besluit:heeftSecretaris"
+    typeof="http://data.vlaanderen.be/ns/mandaat#Mandataris"
+    resource="http://data.lblod.info/id/functionarissen/5D4945AEA3ACB60008000397">
+    <span
+    resource="http://data.lblod.info/id/personen/5D494598A3ACB60008000394"
+    property="mandaat:isBestuurlijkeAliasVan">
+    <span property="persoon:gebruikteVoornaam">Leen</span>
+    <span property="foaf:familyName">Ceuppens</span>
+</span>
+</span>
+</p>
+
+<p><span lang="nl-BE"
+    property="besluit:gevolg" id="51">Goedgekeurd</span>,
+    met
+    eenparigheid van stemmen</p>
+    
+</div>
+</div>
+<div
+class="c-template-content c-template-content--treatment">
+<div lang="nl-BE" data-say-document="true">
+    <div
+    typeof="besluit:Besluit ext:BesluitKlassiekeStijl https://data.vlaanderen.be/id/concept/BesluitType/b2d0734d-13d0-44b4-9af8-1722933c5288"
+    property="prov:generated"
+    resource="http://data.lblod.info/id/besluiten/339d0ca6-21aa-4904-8e62-c4c3e488fcd7" id="24">
+    <span
+    property="prov:wasGeneratedBy"
+    resource="http://data.lblod.info/id/behandelingen-van-agendapunten/659537278AAC56EB1455CBD8" id="32"></span>
+    <span
+    property="http://data.europa.eu/eli/ontology#date_publication"
+    datatype="xsd:date" content="2024-01-12" id="39"></span>
+    <span
+    property="http://data.europa.eu/eli/ontology#passed_by"
+    resource="http://data.lblod.info/id/bestuursorganen/fa8ab31cb822a4105f6aa376fb89c7de28021fc05de00ac2730bdfeb5d8c6494"></span>
+    <p data-indentation-level="0">Openbare titel
+        besluit:
+    </p>
+    <span property="besluit:citeeropschrift"
+    content="Aanvullende belasting op de personenbelasting voor 2024 -2025"
+    xsd:datatype="xsd:string" id="33"></span>
+    <div property="eli:title" datatype="xsd:string" id="34">
+        <p data-indentation-level="0">8/2. Aanvullende
+            belasting op de personenbelasting voor 2024
+            -2025</p>
+            <span property="eli:first_date_entry_in_force"
+            content="2024-01-08" datatype="xsd:Date" id="41"></span>
+            <span property="eli:date_no_longer_in_force"
+            content="2025-12-31" datatype="xsd:Date" id="40"></span>
+        </div><span typeof="skos:Concept"
+        property="eli:language"
+        resource="http://publications.europa.eu/resource/authority/language/NLD"
+        style="style=&quot;display:none;&quot;" id="35"></span>
+        <p data-indentation-level="0">Korte openbare
+            beschrijving:</p>
+            <div property="eli:description"
+            datatype="xsd:string" id="30"> 
+            <p data-indentation-level="0">De gemeenteraad
+                keurde
+                de aanvullende belasting op de
+                personenbelasting
+                voor 2024 en 2025 met 7,9% goed. De grondslag
+                blijft ongewijzigd.</p>
+            </div>
+            <p data-indentation-level="0"><br></p>
+            <div property="besluit:motivering" lang="nl" id="38">
+                <p data-indentation-level="0">De gemeenteraad,
+                </p>
+                <p data-indentation-level="0"><br></p>
+                <p data-indentation-level="0"><strong>Juridische grond</strong></p>
+                <ul>
+                    <li>
+                        <p data-indentation-level="0">Gelet op de
+                            artikelen 464 tot en met 470/2 van het
+                            Wetboek <a typeof="eli:LegalExpression"
+                            property="eli:cites"
+                            href="https://codex.vlaanderen.be/doc/document/1015331" id="37">van
+                            de inkomstenbelastingen 1992</a></p>
+                            <p data-indentation-level="0"></p>
+                        </li>
+                        <li>
+                            <p data-indentation-level="0">Gelet op het
+                                Decreet <a typeof="eli:LegalExpression"
+                                property="eli:cites"
+                                href="https://codex.vlaanderen.be/doc/document/1029017">over
+                                het lokaal bestuur</a></p>
+                            </li>
+                        </ul>
+                        <p data-indentation-level="0"></p>
+                        <p data-indentation-level="0"><strong>Verantwoording</strong></p>
+                        <ul>
+                            <li>
+                                <p data-indentation-level="0">Overwegende
+                                    dat de financiële toestand van de
+                                    gemeente de invoering vergt van alle
+                                    rendabele belastingen;</p>
+                                </li>
+                            </ul>
+                        <p data-indentation-level="0"><strong>Stemming</strong></p>
+                        <p data-indentation-level="0">Met algemene stemmen</p>
+                        </div>
+                        <p data-indentation-level="0"><br><br></p>
+                        <p data-indentation-level="0">Beslist,</p>
+                        <div property="prov:value" datatype="xsd:string" id="31">
+                            <div typeof="besluit:Artikel"
+                            property="eli:has_part"
+                            resource="http://data.lblod.info/artikels/165c38ca-12eb-4be2-b71f-8450befb16e5" id="36">
+                            <div contenteditable="false">Artikel <span
+                                property="eli:number"
+                                datatype="xsd:string" id="53">1</span></div>
+                                <span typeof="skos:Concept"
+                                property="eli:language"
+                                resource="http://publications.europa.eu/resource/authority/language/NLD"
+                                style="style=&quot;display:none;&quot;" id="56"></span>
+                                <span property="eli:title"
+                                datatype="xsd:string"
+                                content="Artikel 1 van aanvullende
+                                belasting op de personenbelasting voor 2024
+                                -2025" id="55"></span>
+                                <div property="prov:value"
+                                datatype="xsd:string" id="54">
+                                <p data-indentation-level="0">Voor de
+                                    aanslagjaren 2024 en 2025 wordt een
+                                    aanvullende belasting gevestigd ten
+                                    laste van de rijksinwoners die
+                                    belastbaar zijn in de gemeente op 1
+                                    januari van het aanslagjaar.</p>
+                                </div>
+                            </div>
+
+                            <div typeof="besluit:Artikel"
+                            property="eli:has_part"
+                            resource="http://data.lblod.info/artikels/165c38ca-12eb-4be2-b71f-8450befb16e7">
+                            <div contenteditable="false">Artikel <span
+                                property="eli:number"
+                                datatype="xsd:string">2</span></div>
+                                <span typeof="skos:Concept"
+                                property="eli:language"
+                                resource="http://publications.europa.eu/resource/authority/language/NLD"
+                                style="style=&quot;display:none;&quot;"></span>
+                                <span property="eli:title"
+                                datatype="xsd:string"
+                                content="Artikel 2 van aanvullende
+                                belasting op de personenbelasting voor 2024
+                                -2025"></span>
+                                <div property="prov:value"
+                                datatype="xsd:string">
+                                <p data-indentation-level="0">De belasting
+                                    wordt
+                                    vastgesteld op 7,9 % van de
+                                    overeenkomstig artikel 466 van het
+                                    Wetboek van de inkomstenbelastingen 1992
+                                    berekende grondslag voor hetzelfde
+                                    aanslagjaar. Deze belasting wordt
+                                    gevestigd op basis van het inkomen dat
+                                    de belastingplichtige heeft verworven in
+                                    het aan het aanslagjaar voorafgaande
+                                    jaar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+</body>
+
+</html>
